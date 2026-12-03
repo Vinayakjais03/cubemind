@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CubeMind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>CubeMind</h1><span id="status" class="muted"></span></header>
+<main>
+  <section class="card">
+    <h2>Cube</h2>
+    <div id="net" aria-label="Rubik's cube net"></div>
+    <div id="moves" class="moves"></div>
+    <p class="muted small">Keyboard: U R F D L B turn a face clockwise; hold Shift for counter-clockwise.</p>
+    <div class="row">
+      <label>Scramble length <input id="scrambleLen" type="number" min="1" max="100" value="8"></label>
+      <button id="btnScramble">Scramble</button>
+      <button id="btnReset">Reset</button>
+    </div>
+    <p>Moves since solved: <code id="moveLog">(none)</code></p>
+  </section>
+
+  <section class="card">
+    <h2>Solve</h2>
+    <div class="row">
+      <label>Solver
+        <select id="solver">
+          <option value="IDA_STAR">IDA*</option>
+          <option value="IDDFS">IDDFS</option>
+          <option value="BFS">BFS</option>
+          <option value="DFS">DFS</option>
+        </select>
+      </label>
+      <label>Max depth <input id="maxDepth" type="number" min="0" max="30" value="12"></label>
+      <label>Timeout (s) <input id="timeout" type="number" min="1" max="300" value="20"></label>
+    </div>
+    <div class="row">
+      <button id="btnSolve">Solve</button>
+      <button id="btnPlay" disabled>Play solution</button>
+    </div>
+    <div id="result" class="result muted">No solve yet.</div>
+    <p class="muted small">Exact solvers are limited by depth: BFS ~5-6 moves, IDDFS ~7, IDA* ~10-12 or more. A timeout is reported, never faked.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Solve history <button id="btnRefreshHistory" class="small">Refresh</button></h2>
+    <div class="scroll"><table id="history"><thead><tr>
+      <th>#</th><th>Time</th><th>Solver</th><th>Status</th><th>Moves</th><th>Nodes</th><th>ms</th><th>Scramble</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Benchmark</h2>
+    <div class="row">
+      <label><input type="checkbox" class="bsolver" value="BFS" checked> BFS</label>
+      <label><input type="checkbox" class="bsolver" value="DFS" checked> DFS</label>
+      <label><input type="checkbox" class="bsolver" value="IDDFS" checked> IDDFS</label>
+      <label><input type="checkbox" class="bsolver" value="IDA_STAR" checked> IDA*</label>
+    </div>
+    <div class="row">
+      <label>Scramble depth <input id="bDepth" type="number" min="1" max="14" value="5"></label>
+      <label>Scrambles <input id="bCount" type="number" min="1" max="25" value="5"></label>
+      <label>Timeout per run (s) <input id="bTimeout" type="number" min="1" max="120" value="10"></label>
+      <button id="btnBench">Run benchmark</button>
+    </div>
+    <p id="benchMsg" class="muted small">Every run is saved to MySQL. Results below aggregate all saved runs.</p>
+    <div class="scroll"><table id="bench"><thead><tr>
+      <th>Solver</th><th>Depth</th><th>Runs</th><th>Solved</th><th>Avg moves</th><th>Avg nodes</th><th>Avg ms</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
